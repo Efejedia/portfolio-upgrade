@@ -1,0 +1,5 @@
+@keyframes rainbow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #6366f1, #8b5cf6); z-index: 9999; transition: width 0.1s ease; }
+@media (max-width: 768px) {
+  .nav-menu.active { display: flex; flex-direction: column; position: absolute; top: 80px; left: 0; right: 0; padding: 1rem 2rem; background: var(--bg-glass); backdrop-filter: blur(20px); }
+}
