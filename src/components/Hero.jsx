@@ -42,7 +42,7 @@ export default function Hero() {
               <a href="#projects" className="btn btn-primary" {...magnet}><span>View My Work</span><i className="fas fa-arrow-right"></i></a>
               <a href="/myCV.docx" download className="btn btn-secondary" onClick={onDownload} {...magnet}><i className="fas fa-download"></i><span>Download CV</span></a>
             </div>
-            <div className={`toast${toast ? " show" : ""}`} role="alert">CV download started successfully 📄</div>
+            {/*  <div className={`toast${toast ? " show" : ""}`} role="alert">CV download started successfully 📄</div> */}
             <div className="social-links">
               {socials.map(([name, href], i) => (
                 <a target="_blank" key={name} href={href} className="social-link" aria-label={name} style={{ animation: `float-card 3s ease-in-out ${i * 0.1}s infinite` }}>
