@@ -11,28 +11,30 @@ export default function Projects() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const response = await fetch(`${API_URL}/api/projects`);
+  const fetchProjects = async () => {
+    try {
+      const response = await fetch(
+        `${API_URL}/api/projects`
+      );
 
-        if (!response.ok) {
-          throw new Error("Failed to fetch projects");
-        }
-
-        const data = await response.json();
-
-        // Supports either an array or { projects: [...] }
-        setProjects(Array.isArray(data) ? data : data.projects || []);
-      } catch (err) {
-        console.error("Projects fetch error:", err);
-        setError("Unable to load projects. Please try again later.");
-      } finally {
-        setLoading(false);
+      if (!response.ok) {
+        throw new Error("Failed to fetch projects");
       }
-    };
 
-    fetchProjects();
-  }, []);
+      const result = await response.json();
+
+      setProjects(result.data || []);
+
+    } catch (err) {
+      console.error("Projects fetch error:", err);
+      setError("Unable to load projects. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchProjects();
+}, []);
 
   return (
     <section id="projects" className="projects">
